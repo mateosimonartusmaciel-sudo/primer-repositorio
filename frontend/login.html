@@ -68,6 +68,75 @@
     </main>
 
     <script src="js/login.js"></script>
+<canvas id="nieve-canvas"></canvas>
+
+<style>
+  #nieve-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite hacer clic a través de la nieve */
+    z-index: 9999; /* La mantiene por encima del contenido */
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('nieve-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let ancho = canvas.width = window.innerWidth;
+  let alto = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    ancho = canvas.width = window.innerWidth;
+    alto = canvas.height = window.innerHeight;
+  });
+
+  // Ajustá la cantidad de copos (menos en celulares para mayor fluidez)
+  const cantidadCopos = ancho < 768 ? 50 : 120;
+  const copos = [];
+
+  for (let i = 0; i < cantidadCopos; i++) {
+    copos.push({
+      x: Math.random() * ancho,
+      y: Math.random() * alto,
+      radio: Math.random() * 3.5 + 1, // Tamaño entre 1px y 4.5px
+      velocidadY: Math.random() * 1.5 + 0.5, // Velocidad de caída
+      velocidadX: Math.random() * 0.8 - 0.4, // Leve movimiento lateral
+      opacidad: Math.random() * 0.6 + 0.3
+    });
+  }
+
+  function animarNieve() {
+    ctx.clearRect(0, 0, ancho, alto);
+
+    for (let copo of copos) {
+      ctx.beginPath();
+      ctx.arc(copo.x, copo.y, copo.radio, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${copo.opacidad})`;
+      ctx.fill();
+
+      // Actualizar posición
+      copo.y += copo.velocidadY;
+      copo.x += copo.velocidadX;
+
+      // Reiniciar arriba cuando sale por abajo
+      if (copo.y > alto) {
+        copo.y = -5;
+        copo.x = Math.random() * ancho;
+      }
+      // Reaparecer del otro lado si sale por los bordes
+      if (copo.x > ancho) copo.x = 0;
+      if (copo.x < 0) copo.x = ancho;
+    }
+
+    requestAnimationFrame(animarNieve);
+  }
+
+  animarNieve();
+</script>
 
 </body>
 </html>
