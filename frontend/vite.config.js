@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 export default defineConfig({
-    base: '/Primer-repositorio/',
+    base: '/primer-repositorio/',
 
     plugins: [
         viteStaticCopy({
